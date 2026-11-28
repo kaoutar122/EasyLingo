@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet EasyLingo — Logo vectoriel de l’application. Responsable : Kaoutar El-Houssaini. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:pathData="M16,9 C12,6 8,6 4,7 L4,23 C8,22 12,22 16,25 C20,22 24,22 28,23 L28,7 C24,6 20,6 16,9 Z M16,9 L16,25 M8,12 L12,13 M20,13 L24,12 M8,16 L12,17 M20,17 L24,16"
+        android:strokeColor="@color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

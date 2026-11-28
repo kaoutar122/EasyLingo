@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet EasyLingo — Interface de connexion. Responsable : Kaoutar El-Houssaini. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/EasyLingo.Screen">
+
+    <LinearLayout style="@style/EasyLingo.ScreenContent">
+
+        <ImageView
+            style="@style/EasyLingo.Logo"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_easylingo_book" />
+
+        <TextView
+            style="@style/EasyLingo.Brand"
+            android:text="@string/app_name" />
+
+        <TextView
+            style="@style/EasyLingo.Title"
+            android:text="@string/auth_title" />
+
+        <TextView
+            style="@style/EasyLingo.Subtitle"
+            android:text="@string/auth_subtitle" />
+
+        <LinearLayout style="@style/EasyLingo.Card">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/email_layout"
+                style="@style/EasyLingo.Input"
+                android:hint="@string/auth_email">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/email_field"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/password_layout"
+                style="@style/EasyLingo.Input"
+                android:layout_marginTop="@dimen/easylingo_space"
+                android:hint="@string/auth_password"
+                app:endIconMode="password_toggle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/password_field"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="password"
+                    android:inputType="textPassword"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sign_in"
+                style="@style/EasyLingo.Action"
+                android:text="@string/auth_sign_in" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
