@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet EasyLingo — Dimensions partagées des écrans. Responsable : Kaoutar El-Houssaini. -->
+<resources>
+    <dimen name="easylingo_small_space">8dp</dimen>
+    <dimen name="easylingo_space">16dp</dimen>
+    <dimen name="easylingo_padding">24dp</dimen>
+    <dimen name="easylingo_radius">24dp</dimen>
+    <dimen name="easylingo_touch">48dp</dimen>
+    <dimen name="easylingo_logo_size">64dp</dimen>
+</resources>

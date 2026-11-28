@@ -13,7 +13,15 @@
         android:theme="@style/Theme.EasyLingo">
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ChoixLangueActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EasyLingo.Entry" />
+        <activity
+            android:name=".AuthentificationActivity"
             android:exported="true"
+            android:theme="@style/Theme.EasyLingo.Entry"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

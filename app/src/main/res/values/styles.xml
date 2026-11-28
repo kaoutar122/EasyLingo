@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet EasyLingo — Styles partagés des écrans. Responsable : Kaoutar El-Houssaini. -->
+<resources>
+    <style name="EasyLingo.Screen" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@color/easylingo_background</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:fillViewport">true</item>
+    </style>
+    <style name="EasyLingo.ScreenContent" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">@dimen/easylingo_padding</item>
+    </style>
+    <style name="EasyLingo.Logo" parent="">
+        <item name="android:layout_width">@dimen/easylingo_logo_size</item>
+        <item name="android:layout_height">@dimen/easylingo_logo_size</item>
+        <item name="android:background">@drawable/bg_easylingo_logo</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:layout_marginBottom">@dimen/easylingo_space</item>
+    </style>
+    <style name="EasyLingo.Brand" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/easylingo_secondary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+    <style name="EasyLingo.Title" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/easylingo_small_space</item>
+        <item name="android:textColor">@color/easylingo_secondary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+    <style name="EasyLingo.Subtitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/easylingo_small_space</item>
+        <item name="android:textColor">@color/easylingo_muted</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="EasyLingo.Card" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/easylingo_padding</item>
+        <item name="android:padding">@dimen/easylingo_padding</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_easylingo_card</item>
+    </style>
+    <style name="EasyLingo.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="EasyLingo.Action" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/easylingo_space</item>
+        <item name="android:minHeight">@dimen/easylingo_touch</item>
+        <item name="cornerRadius">@dimen/easylingo_radius</item>
+    </style>
+    <style name="EasyLingo.Label" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/easylingo_secondary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="EasyLingo.Selection" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/easylingo_small_space</item>
+        <item name="android:textColor">@color/easylingo_secondary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

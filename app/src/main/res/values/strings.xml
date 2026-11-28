@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">EasyLingo</string>
+    <string name="auth_title">Bienvenue</string>
+    <string name="auth_subtitle">Connectez-vous pour commencer à apprendre.</string>
+    <string name="auth_email">Adresse e-mail</string>
+    <string name="auth_password">Mot de passe</string>
+    <string name="auth_sign_in">Se connecter</string>
+    <string name="auth_email_error">Saisissez une adresse e-mail valide.</string>
+    <string name="auth_password_error">Saisissez votre mot de passe.</string>
+    <string name="language_title">Choisissez une langue</string>
+    <string name="language_subtitle">Quelle langue souhaitez-vous apprendre ?</string>
+    <string name="language_label">Langue à apprendre</string>
+    <string name="language_placeholder">Sélectionner une langue</string>
+    <string name="language_english">Anglais</string>
+    <string name="language_french">Français</string>
+    <string name="language_spanish">Espagnol</string>
+    <string name="language_german">Allemand</string>
+    <string name="language_none">Aucune langue sélectionnée</string>
+    <string name="language_selected">Langue sélectionnée : %1$s</string>
+    <string name="language_continue">Continuer</string>
+    <string name="language_next_unavailable">Le choix du niveau sera disponible prochainement.</string>
+
+    <string-array name="language_options">
+        <item>@string/language_placeholder</item>
+        <item>@string/language_english</item>
+        <item>@string/language_french</item>
+        <item>@string/language_spanish</item>
+        <item>@string/language_german</item>
+    </string-array>
+
+    <string-array name="language_codes" translatable="false">
+        <item>en</item>
+        <item>fr</item>
+        <item>es</item>
+        <item>de</item>
+    </string-array>
 </resources>

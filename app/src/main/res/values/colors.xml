@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="easylingo_primary">#16845B</color>
+    <color name="easylingo_secondary">#14543D</color>
+    <color name="easylingo_background">#F5FAF7</color>
+    <color name="easylingo_muted">#45665A</color>
+    <color name="easylingo_outline">#D9E8DF</color>
 </resources>

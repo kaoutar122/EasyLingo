@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet EasyLingo — Interface de choix de la langue. Responsable : Kaoutar El-Houssaini. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/EasyLingo.Screen">
+
+    <LinearLayout style="@style/EasyLingo.ScreenContent">
+
+        <ImageView
+            style="@style/EasyLingo.Logo"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_easylingo_book" />
+
+        <TextView
+            style="@style/EasyLingo.Brand"
+            android:text="@string/app_name" />
+
+        <TextView
+            style="@style/EasyLingo.Title"
+            android:text="@string/language_title" />
+
+        <TextView
+            style="@style/EasyLingo.Subtitle"
+            android:text="@string/language_subtitle" />
+
+        <LinearLayout style="@style/EasyLingo.Card">
+
+            <TextView
+                style="@style/EasyLingo.Label"
+                android:labelFor="@+id/language_spinner"
+                android:text="@string/language_label" />
+
+            <Spinner
+                android:id="@id/language_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/easylingo_small_space"
+                android:minHeight="@dimen/easylingo_touch"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                android:id="@+id/language_summary"
+                style="@style/EasyLingo.Selection"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/language_none" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/continue_button"
+                style="@style/EasyLingo.Action"
+                android:enabled="false"
+                android:text="@string/language_continue" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
