@@ -57,7 +57,7 @@ public class ChoixLangueActivity extends AppCompatActivity {
                 return;
             }
 
-            // Le nom de classe permet de compiler avant l'intégration de cet écran par l'équipe.
+            // Navigation vers l'activité de choix du niveau.
             Intent intent = new Intent().setClassName(
                     this, getPackageName() + ".ChoixNiveauActivity");
             intent.putExtra(EXTRA_LANGUAGE, languageCodes[position - 1]);
