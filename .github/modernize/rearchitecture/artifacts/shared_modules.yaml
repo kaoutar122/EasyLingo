@@ -1,0 +1,28 @@
+modules:
+  - name: shared-ui-resources
+    kind: config
+    source_loc: "app/src/main/res/values/styles.xml:1"
+    used_by_units:
+      - authentication
+      - language-selection
+      - level-selection
+      - learning-hub
+    fields:
+      - name: Theme.EasyLingo.Entry
+        type: "Android style resource"
+      - name: EasyLingo.Screen
+        type: "Android style resource"
+      - name: EasyLingo.ScreenContent
+        type: "Android style resource"
+      - name: EL.Title
+        type: "Android style resource"
+      - name: EL.Subtitle
+        type: "Android style resource"
+      - name: EL.Card
+        type: "Android style resource"
+      - name: EL.Button
+        type: "Android style resource"
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Shared presentation resources only; no shared application service or domain module was found."

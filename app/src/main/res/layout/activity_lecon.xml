@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/EasyLingo.Screen">
+
+    <LinearLayout style="@style/EasyLingo.ScreenContent">
+
+        <TextView
+            android:id="@+id/lesson_title"
+            style="@style/EasyLingo.Title"
+            android:layout_marginTop="0dp" />
+
+        <TextView
+            android:id="@+id/lesson_description"
+            style="@style/EasyLingo.Subtitle" />
+
+        <LinearLayout style="@style/EasyLingo.Card">
+            <TextView
+                style="@style/EasyLingo.Label"
+                android:text="@string/lesson_example" />
+
+            <TextView
+                android:id="@+id/lesson_example"
+                style="@style/EasyLingo.Selection" />
+
+            <TextView
+                android:id="@+id/lesson_example_translation"
+                style="@style/EasyLingo.Subtitle"
+                android:text="@string/lesson_translation" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/EasyLingo.Label"
+            android:layout_marginTop="@dimen/easylingo_padding"
+            android:text="@string/lesson_vocabulary" />
+
+        <LinearLayout
+            android:id="@+id/lesson_vocabulary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/lesson_complete"
+            style="@style/EasyLingo.Action"
+            android:text="@string/lesson_mark_complete" />
+    </LinearLayout>
+</ScrollView>

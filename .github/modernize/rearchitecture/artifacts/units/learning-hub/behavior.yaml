@@ -1,0 +1,40 @@
+unit: learning-hub
+side_effects:
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:37"
+    effect: "Populates the lesson list with four hard-coded lesson entries."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:50"
+    effect: "Opens the selected lesson with its ID, language, and level."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:102"
+    effect: "Starts authentication with NEW_TASK and CLEAR_TASK flags, then finishes the hub."
+    must_preserve: true
+branches:
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:110"
+    condition: "Lesson or exercise action is pressed without a selected lesson."
+    behavior: "Shows a short choose-a-lesson toast and does not navigate."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:67"
+    condition: "Quiz action is pressed with no selected lesson."
+    behavior: "Starts a quiz using the General theme."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:71"
+    condition: "Quiz action is pressed with a selected lesson."
+    behavior: "Uses the selected lesson title as the quiz theme."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:89"
+    condition: "Change-level action is pressed."
+    behavior: "Starts level selection with the current language and level."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:96"
+    condition: "Change-language action is pressed."
+    behavior: "Starts language selection with the current language extra."
+    must_preserve: true
+error_paths:
+  - source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:50"
+    trigger: "A hub action targets a referenced Activity class absent from the source checkout or manifest."
+    outcome: "The destination cannot be built or resolved as a registered Android Activity."
+    contract: "The repository currently has unresolved Java type references and missing manifest registrations."
+    must_preserve: false
+concurrency:
+  model: sync

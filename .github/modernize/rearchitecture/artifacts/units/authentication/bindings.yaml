@@ -1,0 +1,15 @@
+unit: authentication
+bindings:
+  - type: route-declaration
+    name: "MAIN / LAUNCHER"
+    source_loc: "app/src/main/AndroidManifest.xml:21"
+    target: "AuthentificationActivity"
+    must_appear_in_target: true
+    notes: "The manifest marks this Activity exported and assigns the launcher intent filter."
+  - type: convention
+    name: "AppCompatActivity"
+    source_loc: "app/src/main/java/com/example/easylingo/AuthentificationActivity.java:14"
+    target: "AuthentificationActivity"
+    must_appear_in_target: true
+    notes: "The Activity extends AppCompatActivity."
+runtime_config: []

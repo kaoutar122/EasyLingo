@@ -1,0 +1,75 @@
+units:
+  - name: authentication
+    trigger: page
+    trigger_detail: "Launcher Activity: AuthentificationActivity (MAIN/LAUNCHER)"
+    source_anchors:
+      - path: app/src/main/java/com/example/easylingo/AuthentificationActivity.java
+        line: 14
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: language-selection
+        via: "Explicit Intent after local email/password validation"
+    shared_refs:
+      - module: shared-ui-resources
+        used_fields:
+          - Theme.EasyLingo.Entry
+          - EasyLingo.Screen
+          - EasyLingo.ScreenContent
+  - name: language-selection
+    trigger: page
+    trigger_detail: "ChoixLangueActivity; declared Activity opened after sign-in"
+    source_anchors:
+      - path: app/src/main/java/com/example/easylingo/ChoixLangueActivity.java
+        line: 17
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: authentication
+        via: "Reads EXTRA_EMAIL Intent extra"
+      - unit: level-selection
+        via: "Class-name Intent targeting ChoixNiveauActivity; sent language extra key differs from receiver key"
+    shared_refs:
+      - module: shared-ui-resources
+        used_fields:
+          - Theme.EasyLingo.Entry
+          - EasyLingo.Screen
+          - EasyLingo.ScreenContent
+  - name: level-selection
+    trigger: page
+    trigger_detail: "ChoixNiveauActivity source exists but Activity is not declared in AndroidManifest.xml"
+    source_anchors:
+      - path: app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java
+        line: 12
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: learning-hub
+        via: "Explicit Intent after a level is selected"
+    shared_refs:
+      - module: shared-ui-resources
+        used_fields:
+          - EL.Title
+          - EL.Subtitle
+          - EL.Card
+          - EL.Button
+  - name: learning-hub
+    trigger: page
+    trigger_detail: "ApprentissageActivity source exists but Activity is not declared in AndroidManifest.xml"
+    source_anchors:
+      - path: app/src/main/java/com/example/easylingo/ApprentissageActivity.java
+        line: 16
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: level-selection
+        via: "Explicit Intent for changing the level"
+      - unit: language-selection
+        via: "Explicit Intent for changing the language"
+    shared_refs:
+      - module: shared-ui-resources
+        used_fields:
+          - EL.Title
+          - EL.Subtitle
+          - EL.Card
+          - EL.Button

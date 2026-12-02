@@ -1,0 +1,16 @@
+unit: learning-hub
+bindings:
+  - type: listener
+    name: "ListView item click listener"
+    source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:45"
+    target: "lvLecons"
+    must_appear_in_target: true
+    notes: "Stores the selected in-memory lesson entry."
+  - type: listener
+    name: "Learning hub button click listeners"
+    source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:48"
+    target: "btnConsulter, btnExercices, btnQuiz, btnDictionnaire, btnProgression, btnChangerNiveau, btnChangerLangue, btnDeconnexion"
+    must_appear_in_target: true
+    notes: "Handlers include unresolved destination classes for lesson, exercise, quiz, dictionary, and progression screens."
+runtime_config: []
+notes: "ApprentissageActivity has source code but no Activity declaration in AndroidManifest.xml."

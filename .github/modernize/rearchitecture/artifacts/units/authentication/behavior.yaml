@@ -1,0 +1,24 @@
+unit: authentication
+side_effects:
+  - source_loc: "app/src/main/java/com/example/easylingo/AuthentificationActivity.java:44"
+    effect: "Starts ChoixLangueActivity with the trimmed email after local validation."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/AuthentificationActivity.java:47"
+    effect: "Finishes the authentication Activity after starting language selection."
+    must_preserve: true
+branches:
+  - source_loc: "app/src/main/java/com/example/easylingo/AuthentificationActivity.java:34"
+    condition: "Email does not match Android Patterns.EMAIL_ADDRESS."
+    behavior: "Shows the email validation error, focuses the email field, and does not navigate."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/AuthentificationActivity.java:39"
+    condition: "Password is empty after trimming."
+    behavior: "Shows the password validation error, focuses the password field, and does not navigate."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/AuthentificationActivity.java:43"
+    condition: "Email syntax is valid and password is non-empty."
+    behavior: "Passes the trimmed email to language selection; no credential verification occurs."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync

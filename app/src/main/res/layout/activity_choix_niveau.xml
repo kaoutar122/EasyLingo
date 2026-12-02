@@ -2,19 +2,19 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/el_background"
+    android:background="@color/easylingo_background"
     android:orientation="vertical"
     android:padding="16dp">
 
     <TextView
-        style="@style/EL.Title"
+        style="@style/EasyLingo.Title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Choisis ton niveau" />
 
     <TextView
         android:id="@+id/tvLangue"
-        style="@style/EL.Subtitle"
+        style="@style/EasyLingo.Subtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
@@ -22,7 +22,7 @@
         android:text="Langue : -" />
 
     <com.google.android.material.card.MaterialCardView
-        style="@style/EL.Card"
+        style="@style/EasyLingo.Card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -37,34 +37,34 @@
                 android:id="@+id/rbDebutant"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:buttonTint="@color/el_primary"
+                android:buttonTint="@color/easylingo_primary"
                 android:text="Débutant"
-                android:textColor="@color/el_text"
+                android:textColor="@color/easylingo_secondary"
                 android:textSize="16sp" />
 
             <RadioButton
                 android:id="@+id/rbIntermediaire"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:buttonTint="@color/el_primary"
+                android:buttonTint="@color/easylingo_primary"
                 android:text="Intermédiaire"
-                android:textColor="@color/el_text"
+                android:textColor="@color/easylingo_secondary"
                 android:textSize="16sp" />
 
             <RadioButton
                 android:id="@+id/rbAvance"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:buttonTint="@color/el_primary"
+                android:buttonTint="@color/easylingo_primary"
                 android:text="Avancé"
-                android:textColor="@color/el_text"
+                android:textColor="@color/easylingo_secondary"
                 android:textSize="16sp" />
         </RadioGroup>
     </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:id="@+id/tvDescription"
-        style="@style/EL.Subtitle"
+        style="@style/EasyLingo.Subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -77,7 +77,7 @@
 
     <Button
         android:id="@+id/btnCommencer"
-        style="@style/EL.Button"
+        style="@style/EasyLingo.Action"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Commencer" />

@@ -15,8 +15,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class ChoixLangueActivity extends AppCompatActivity {
-    public static final String EXTRA_EMAIL = "com.example.easylingo.extra.EMAIL";
-    public static final String EXTRA_LANGUAGE = "com.example.easylingo.extra.LANGUAGE";
+    public static final String EXTRA_EMAIL = EasyLingoContract.EXTRA_EMAIL;
+    public static final String EXTRA_LANGUAGE = EasyLingoContract.EXTRA_LANGUAGE;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +31,8 @@ public class ChoixLangueActivity extends AppCompatActivity {
                 this, R.array.language_options, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
+        String currentLanguage = getIntent().getStringExtra(EXTRA_LANGUAGE);
+        String[] languageCodes = getResources().getStringArray(R.array.language_codes);
 
         continueButton.setEnabled(false);
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -49,19 +51,28 @@ public class ChoixLangueActivity extends AppCompatActivity {
                 summary.setText(R.string.language_none);
             }
         });
+        if (currentLanguage != null) {
+            for (int i = 0; i < languageCodes.length; i++) {
+                if (currentLanguage.equals(languageCodes[i])) {
+                    spinner.setSelection(i + 1);
+                    break;
+                }
+            }
+        }
 
-        String[] languageCodes = getResources().getStringArray(R.array.language_codes);
         continueButton.setOnClickListener(view -> {
             int position = spinner.getSelectedItemPosition();
             if (position <= 0) {
                 return;
             }
 
-            // Navigation vers l'activité de choix du niveau.
-            Intent intent = new Intent().setClassName(
-                    this, getPackageName() + ".ChoixNiveauActivity");
+            Intent intent = new Intent(this, ChoixNiveauActivity.class);
             intent.putExtra(EXTRA_LANGUAGE, languageCodes[position - 1]);
             intent.putExtra(EXTRA_EMAIL, getIntent().getStringExtra(EXTRA_EMAIL));
+            intent.putExtra(EasyLingoContract.EXTRA_LEVEL,
+                    getIntent().getStringExtra(EasyLingoContract.EXTRA_LEVEL));
+            intent.putExtra(EasyLingoContract.EXTRA_USER_ID,
+                    getIntent().getIntExtra(EasyLingoContract.EXTRA_USER_ID, -1));
             try {
                 startActivity(intent);
             } catch (ActivityNotFoundException exception) {

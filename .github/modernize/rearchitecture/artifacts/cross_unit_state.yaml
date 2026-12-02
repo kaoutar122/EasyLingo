@@ -1,0 +1,57 @@
+flows:
+  - name: "Email passed from sign-in to language selection"
+    medium: framework-context
+    key: "com.example.easylingo.extra.EMAIL"
+    writer:
+      unit: authentication
+      source_loc: "app/src/main/java/com/example/easylingo/AuthentificationActivity.java:45"
+    reader:
+      unit: language-selection
+      source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:64"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Confirm the email is present in the language-selection Activity Intent."
+    notes: "The sign-in screen passes the trimmed email after local validation."
+  - name: "Selected language extra is not read under the sender key"
+    medium: framework-context
+    key: "com.example.easylingo.extra.LANGUAGE"
+    writer:
+      unit: language-selection
+      source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:63"
+    reader:
+      unit: level-selection
+      source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:23"
+    pairing: unmatched-writer
+    must_preserve: true
+    must_confirm: runtime
+    verification_hint: "After compilation and Activity registration are repaired, select each language and assert the receiving screen shows its selected language."
+    notes: "The sender writes EXTRA_LANGUAGE (com.example.easylingo.extra.LANGUAGE); the receiver reads the unrelated key EXTRA_LANGUE and therefore falls back to Anglais."
+  - name: "Level screen's language key has no matching writer in language selection"
+    medium: framework-context
+    key: "EXTRA_LANGUE"
+    writer:
+      unit: language-selection
+      source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:63"
+    reader:
+      unit: level-selection
+      source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:23"
+    pairing: unmatched-reader
+    must_preserve: true
+    must_confirm: runtime
+    verification_hint: "After compilation and Activity registration are repaired, verify the level screen does not use its default language when a selection was made."
+    notes: "This row records the receiving side of the same key mismatch; it expects EXTRA_LANGUE while the sender places EXTRA_LANGUAGE."
+  - name: "Language and chosen level passed to learning hub"
+    medium: framework-context
+    key: "EXTRA_LANGUE and EXTRA_NIVEAU"
+    writer:
+      unit: level-selection
+      source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:64"
+    reader:
+      unit: learning-hub
+      source_loc: "app/src/main/java/com/example/easylingo/ApprentissageActivity.java:29"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Confirm selected language and level appear in the learning hub header."
+    notes: "Both activities use the same literal extra keys; the language may already have fallen back to Anglais upstream."
