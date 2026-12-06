@@ -16,10 +16,10 @@
         <item name="android:padding">@dimen/easylingo_padding</item>
     </style>
     <style name="EasyLingo.Logo" parent="">
-        <item name="android:layout_width">@dimen/easylingo_logo_size</item>
-        <item name="android:layout_height">@dimen/easylingo_logo_size</item>
-        <item name="android:background">@drawable/bg_easylingo_logo</item>
-        <item name="android:scaleType">center</item>
+        <item name="android:layout_width">@dimen/easylingo_logo_width</item>
+        <item name="android:layout_height">@dimen/easylingo_logo_height</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:scaleType">fitCenter</item>
         <item name="android:layout_marginBottom">@dimen/easylingo_space</item>
     </style>
     <style name="EasyLingo.Brand" parent="">
