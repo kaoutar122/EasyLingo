@@ -52,6 +52,21 @@
     <string name="choose_lesson_first">Choisis d’abord une leçon.</string>
     <string name="feature_not_available">Cet écran n’est pas encore disponible.</string>
 
+    <string name="progression_titre">Ma progression</string>
+    <string name="lecon_titre_defaut">Leçon</string>
+    <string name="progression_score">Score : %1$d / %2$d</string>
+    <string name="progression_details">Détail des réponses</string>
+    <string name="progression_filtrer">Filtrer</string>
+    <string name="progression_revoir">Revoir mes cours</string>
+    <string name="filtre_toutes">Toutes les réponses</string>
+    <string name="filtre_erreurs">Erreurs seulement</string>
+    <string name="menu_actualiser">Actualiser</string>
+    <string name="menu_reinitialiser">Réinitialiser</string>
+    <string name="dialog_titre">Réinitialiser</string>
+    <string name="dialog_message">Voulez-vous vraiment effacer vos résultats ?</string>
+    <string name="dialog_oui">Oui</string>
+    <string name="dialog_non">Non</string>
+
     <string-array name="language_options">
         <item>@string/language_placeholder</item>
         <item>@string/language_english</item>

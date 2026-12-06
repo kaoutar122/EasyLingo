@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EasyLingo
+ Fichier : bg_carte_progression.xml
+ Description : Forme arrondie pour la carte du score
+ Responsable(s) :
+ - Jaidane Maria
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/easylingo_background" />
+    <corners android:radius="16dp" />
+    <stroke android:width="2dp" android:color="@color/easylingo_primary" />
+</shape>

@@ -1,47 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/EasyLingo.Screen">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/easylingo_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout style="@style/EasyLingo.ScreenContent">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        app:navigationIconTint="@color/white"
+        app:titleTextColor="?attr/colorOnPrimary" />
 
-        <TextView
-            android:id="@+id/lesson_title"
-            style="@style/EasyLingo.Title"
-            android:layout_marginTop="0dp" />
+    <ScrollView
+        style="@style/EasyLingo.Screen"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fitsSystemWindows="false">
 
-        <TextView
-            android:id="@+id/lesson_description"
-            style="@style/EasyLingo.Subtitle" />
+        <LinearLayout style="@style/EasyLingo.ScreenContent">
 
-        <LinearLayout style="@style/EasyLingo.Card">
+            <TextView
+                android:id="@+id/lesson_title"
+                style="@style/EasyLingo.Title"
+                android:layout_marginTop="0dp" />
+
+            <TextView
+                android:id="@+id/lesson_description"
+                style="@style/EasyLingo.Subtitle" />
+
+            <LinearLayout style="@style/EasyLingo.Card">
+                <TextView
+                    style="@style/EasyLingo.Label"
+                    android:text="@string/lesson_example" />
+
+                <TextView
+                    android:id="@+id/lesson_example"
+                    style="@style/EasyLingo.Selection" />
+
+                <TextView
+                    android:id="@+id/lesson_example_translation"
+                    style="@style/EasyLingo.Subtitle"
+                    android:text="@string/lesson_translation" />
+            </LinearLayout>
+
             <TextView
                 style="@style/EasyLingo.Label"
-                android:text="@string/lesson_example" />
+                android:layout_marginTop="@dimen/easylingo_padding"
+                android:text="@string/lesson_vocabulary" />
 
-            <TextView
-                android:id="@+id/lesson_example"
-                style="@style/EasyLingo.Selection" />
+            <LinearLayout
+                android:id="@+id/lesson_vocabulary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
-            <TextView
-                android:id="@+id/lesson_example_translation"
-                style="@style/EasyLingo.Subtitle"
-                android:text="@string/lesson_translation" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/lesson_complete"
+                style="@style/EasyLingo.Action"
+                android:text="@string/lesson_mark_complete" />
         </LinearLayout>
-
-        <TextView
-            style="@style/EasyLingo.Label"
-            android:layout_marginTop="@dimen/easylingo_padding"
-            android:text="@string/lesson_vocabulary" />
-
-        <LinearLayout
-            android:id="@+id/lesson_vocabulary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/lesson_complete"
-            style="@style/EasyLingo.Action"
-            android:text="@string/lesson_mark_complete" />
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</LinearLayout>
