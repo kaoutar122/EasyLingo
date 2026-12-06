@@ -8,12 +8,8 @@
 
         <ImageView
             style="@style/EasyLingo.Logo"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_easylingo_book" />
-
-        <TextView
-            style="@style/EasyLingo.Brand"
-            android:text="@string/app_name" />
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/easylingo_logo" />
 
         <TextView
             style="@style/EasyLingo.Title"
