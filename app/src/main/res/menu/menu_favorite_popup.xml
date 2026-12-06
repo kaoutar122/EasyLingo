@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EasyLingo
+ Fichier : menu_favorite_popup.xml
+ Description : Menu contextuel d'un mot favori
+ Responsable(s) :
+ - Jaidane Maria
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_show_translation"
+        android:title="@string/dictionary_show_translation" />
+    <item
+        android:id="@+id/action_remove_favorite"
+        android:title="@string/dictionary_remove_favorite" />
+</menu>

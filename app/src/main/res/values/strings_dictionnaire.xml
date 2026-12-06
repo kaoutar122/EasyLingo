@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EasyLingo
+ Fichier : strings_dictionnaire.xml
+ Description : Textes de l'écran du dictionnaire
+ Responsable(s) :
+ - Jaidane Maria
+-->
+<resources>
+    <string name="dictionary_title">Dictionnaire</string>
+    <string name="dictionary_language">Langue apprise : %1$s</string>
+    <string name="dictionary_language_unknown">non définie</string>
+    <string name="dictionary_hint">Rechercher un mot</string>
+    <string name="dictionary_none">Sélectionnez un mot dans la liste</string>
+    <string name="dictionary_result">%1$s → %2$s</string>
+    <string name="dictionary_add_favorite">Ajouter aux favoris</string>
+    <string name="dictionary_favorites_label">Mes favoris</string>
+    <string name="dictionary_favorite_added">Mot ajouté aux favoris</string>
+    <string name="dictionary_favorite_exists">Ce mot est déjà dans vos favoris</string>
+    <string name="dictionary_clear_favorites">Vider les favoris</string>
+    <string name="dictionary_clear_title">Vider les favoris</string>
+    <string name="dictionary_clear_message">Voulez-vous vraiment supprimer tous vos favoris ?</string>
+    <string name="dictionary_clear_empty">Aucun favori à supprimer</string>
+    <string name="dictionary_yes">Oui</string>
+    <string name="dictionary_no">Non</string>
+    <string name="dictionary_help">Aide</string>
+    <string name="dictionary_help_title">Aide</string>
+    <string name="dictionary_help_message">Tapez le début d\'un mot pour filtrer la liste, touchez un mot pour voir sa traduction, puis ajoutez-le à vos favoris. Touchez un favori pour afficher ses options.</string>
+    <string name="dictionary_show_translation">Voir la traduction</string>
+    <string name="dictionary_remove_favorite">Retirer des favoris</string>
+</resources>
