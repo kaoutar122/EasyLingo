@@ -18,7 +18,22 @@
     <string name="language_none">Aucune langue sélectionnée</string>
     <string name="language_selected">Langue sélectionnée : %1$s</string>
     <string name="language_continue">Continuer</string>
-    <string name="language_next_unavailable">Le choix du niveau sera disponible prochainement.</string>
+
+    <string name="progression_titre">Ma progression</string>
+    <string name="lecon_titre_defaut">Leçon</string>
+    <string name="progression_score">Score : %1$d / %2$d</string>
+    <string name="progression_details">Détail des réponses</string>
+    <string name="progression_filtrer">Filtrer</string>
+    <string name="progression_revoir">Revoir mes cours</string>
+    <string name="filtre_toutes">Toutes les réponses</string>
+    <string name="filtre_erreurs">Erreurs seulement</string>
+    <string name="menu_actualiser">Actualiser</string>
+    <string name="menu_reinitialiser">Réinitialiser</string>
+    <string name="dialog_titre">Réinitialiser</string>
+    <string name="dialog_message">Voulez-vous vraiment effacer vos résultats ?</string>
+    <string name="dialog_oui">Oui</string>
+    <string name="dialog_non">Non</string>
+
 
     <string-array name="language_options">
         <item>@string/language_placeholder</item>

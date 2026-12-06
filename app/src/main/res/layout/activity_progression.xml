@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EasyLingo
+ Fichier : activity_progression.xml
+ Description : Interface graphique de la progression de l'utilisateur
+ Responsable(s) :
+ - Jaidane Maria
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/easylingo_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        app:navigationIconTint="@color/white"
+        app:titleTextColor="?attr/colorOnPrimary" />
+
+    <ScrollView
+        style="@style/EasyLingo.Screen"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fitsSystemWindows="false">
+
+        <LinearLayout style="@style/EasyLingo.ScreenContent">
+
+            <LinearLayout style="@style/EasyLingo.Card">
+
+                <TextView
+                    android:id="@+id/tvScore"
+                    style="@style/EasyLingo.Brand"
+                    android:gravity="center"
+                    android:padding="@dimen/easylingo_space"
+                    android:textSize="22sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressScore"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/easylingo_small_space"
+                    android:max="100"
+                    android:progressTint="@color/easylingo_primary" />
+
+                <TextView
+                    style="@style/EasyLingo.Label"
+                    android:layout_marginTop="@dimen/easylingo_space"
+                    android:text="@string/progression_details" />
+
+                <ListView
+                    android:id="@+id/listResultats"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_marginTop="@dimen/easylingo_small_space"
+                    android:divider="@color/easylingo_outline"
+                    android:dividerHeight="1dp"
+                    android:nestedScrollingEnabled="true" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFiltrer"
+                    style="@style/EasyLingo.Action"
+                    android:text="@string/progression_filtrer" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRevoir"
+                    style="@style/EasyLingo.Action"
+                    android:text="@string/progression_revoir" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

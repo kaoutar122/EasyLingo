@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : EasyLingo
+ Fichier : menu_dictionnaire.xml
+ Description : Menu d'options du dictionnaire
+ Responsable(s) :
+ - Jaidane Maria
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_clear_favorites"
+        android:title="@string/dictionary_clear_favorites"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_help"
+        android:title="@string/dictionary_help"
+        app:showAsAction="never" />
+</menu>
