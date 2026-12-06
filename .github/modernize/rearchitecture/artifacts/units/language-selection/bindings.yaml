@@ -1,0 +1,21 @@
+unit: language-selection
+bindings:
+  - type: listener
+    name: "Android Activity declaration"
+    source_loc: "app/src/main/AndroidManifest.xml:17"
+    target: "ChoixLangueActivity"
+    must_appear_in_target: true
+    notes: "Declared as non-exported and uses Theme.EasyLingo.Entry."
+  - type: listener
+    name: "Spinner item selection listener"
+    source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:30"
+    target: "language_spinner"
+    must_appear_in_target: true
+    notes: "Updates Continue enabled state and selected-language summary."
+  - type: route-declaration
+    name: "Continue click listener"
+    source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:56"
+    target: "continue_button"
+    must_appear_in_target: true
+    notes: "Starts ChoixNiveauActivity using a class-name string."
+runtime_config: []

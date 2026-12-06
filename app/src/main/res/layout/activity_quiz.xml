@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/EasyLingo.Screen">
+
+    <LinearLayout style="@style/EasyLingo.ScreenContent">
+
+        <TextView
+            style="@style/EasyLingo.Brand"
+            android:text="@string/app_name" />
+
+        <TextView
+            android:id="@+id/quiz_title"
+            style="@style/EasyLingo.Title"
+            android:text="@string/quiz_title" />
+
+        <TextView
+            android:id="@+id/quiz_context"
+            style="@style/EasyLingo.Subtitle" />
+
+        <LinearLayout
+            android:id="@+id/quiz_question_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/quiz_counter"
+                style="@style/EasyLingo.Label"
+                android:layout_marginTop="@dimen/easylingo_padding" />
+
+            <TextView
+                android:id="@+id/quiz_prompt"
+                style="@style/EasyLingo.Selection"
+                android:layout_marginTop="@dimen/easylingo_space" />
+
+            <RadioGroup
+                android:id="@+id/quiz_choices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/quiz_feedback"
+                style="@style/EasyLingo.Selection"
+                android:accessibilityLiveRegion="polite" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quiz_submit"
+                style="@style/EasyLingo.Action"
+                android:text="@string/quiz_submit" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/quiz_result_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/quiz_result"
+                style="@style/EasyLingo.Title"
+                android:layout_marginTop="@dimen/easylingo_padding" />
+
+            <TextView
+                android:id="@+id/quiz_saved"
+                style="@style/EasyLingo.Subtitle"
+                android:text="@string/quiz_saved" />
+
+            <TextView
+                android:id="@+id/quiz_exercise_result"
+                style="@style/EasyLingo.Subtitle" />
+
+            <TextView
+                style="@style/EasyLingo.Label"
+                android:layout_marginTop="@dimen/easylingo_padding"
+                android:text="@string/quiz_corrections" />
+
+            <TextView
+                android:id="@+id/quiz_corrections"
+                style="@style/EasyLingo.Selection" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quiz_finish"
+                style="@style/EasyLingo.Action"
+                android:text="@string/quiz_back_to_lessons" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

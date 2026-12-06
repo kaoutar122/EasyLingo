@@ -1,0 +1,33 @@
+unit: language-selection
+side_effects:
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:25"
+    effect: "Loads the language options from the language_options string array."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:61"
+    effect: "Attempts to open ChoixNiveauActivity and passes the selected language code and email."
+    must_preserve: true
+branches:
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:32"
+    condition: "Spinner position is 0, the placeholder option."
+    behavior: "Disables Continue and displays the no-language-selected summary."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:32"
+    condition: "A non-placeholder spinner item is selected."
+    behavior: "Enables Continue and displays the selected language summary."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:57"
+    condition: "Continue is pressed while position is 0 or less."
+    behavior: "Returns without navigation."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:66"
+    condition: "ActivityNotFoundException is thrown while opening the next Activity."
+    behavior: "Displays the language_next_unavailable toast."
+    must_preserve: true
+error_paths:
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixLangueActivity.java:66"
+    trigger: "The target Activity cannot be resolved."
+    outcome: "Displays a long-duration availability toast."
+    contract: "Android ActivityNotFoundException is caught; no navigation occurs."
+    must_preserve: true
+concurrency:
+  model: sync

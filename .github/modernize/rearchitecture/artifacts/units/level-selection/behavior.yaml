@@ -1,0 +1,25 @@
+unit: level-selection
+side_effects:
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:63"
+    effect: "Starts ApprentissageActivity with language, selected level, and user ID extras, then finishes the level screen."
+    must_preserve: true
+branches:
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:26"
+    condition: "Incoming language is null."
+    behavior: "Uses Anglais as the fallback language."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:33"
+    condition: "An existing level extra equals one of the three supported French level labels."
+    behavior: "Checks the corresponding beginner, intermediate, or advanced radio button."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:51"
+    condition: "No radio option is selected when Commencer is pressed."
+    behavior: "Shows a short toast and stays on the level screen."
+    must_preserve: true
+  - source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:61"
+    condition: "A radio option is selected."
+    behavior: "Maps the selected radio ID to a French level label and opens the learning hub."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync

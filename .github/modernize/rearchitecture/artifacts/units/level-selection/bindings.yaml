@@ -1,0 +1,10 @@
+unit: level-selection
+bindings:
+  - type: listener
+    name: "Commencer click listener"
+    source_loc: "app/src/main/java/com/example/easylingo/ChoixNiveauActivity.java:50"
+    target: "btnCommencer"
+    must_appear_in_target: true
+    notes: "Validates selection and navigates to ApprentissageActivity."
+runtime_config: []
+notes: "ChoixNiveauActivity has source code but no Activity declaration in AndroidManifest.xml."

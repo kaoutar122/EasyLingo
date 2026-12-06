@@ -19,6 +19,26 @@
             android:exported="false"
             android:theme="@style/Theme.EasyLingo.Entry" />
         <activity
+            android:name=".ChoixNiveauActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EasyLingo.Entry" />
+        <activity
+            android:name=".ApprentissageActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EasyLingo.Entry" />
+        <activity
+            android:name=".LeconActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EasyLingo.Entry" />
+        <activity
+            android:name=".ExercicesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EasyLingo.Entry" />
+        <activity
+            android:name=".QuizActivity"
+            android:exported="false"
+            android:theme="@style/Theme.EasyLingo.Entry" />
+        <activity
             android:name=".AuthentificationActivity"
             android:exported="true"
             android:theme="@style/Theme.EasyLingo.Entry"
@@ -34,9 +54,6 @@
             android:exported="false"
             android:theme="@style/Theme.EasyLingo.Entry"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".LeconActivity"
-            android:exported="false" />
         <activity
             android:name=".ProgressionActivity"
             android:exported="false"

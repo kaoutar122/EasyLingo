@@ -1,142 +1,124 @@
 package com.example.easylingo;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ApprentissageActivity extends AppCompatActivity {
-
-    private String langue, niveau;
+    private String language;
+    private String level;
     private int userId;
-    private Lecon leconSelectionnee;
-    private final List<Lecon> lecons = new ArrayList<>();
+    private Lecon selectedLesson;
+    private List<Lecon> lessons;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_apprentissage);
 
-        // 1. Récupération des extras (avec valeurs par défaut pour tester seul)
-        langue = getIntent().getStringExtra("EXTRA_LANGUE");
-        niveau = getIntent().getStringExtra("EXTRA_NIVEAU");
-        userId = getIntent().getIntExtra("EXTRA_USER_ID", -1);
-        if (langue == null) langue = "Anglais";
-        if (niveau == null) niveau = "Débutant";
+        language = getIntent().getStringExtra(EasyLingoContract.EXTRA_LANGUAGE);
+        level = getIntent().getStringExtra(EasyLingoContract.EXTRA_LEVEL);
+        userId = getIntent().getIntExtra(EasyLingoContract.EXTRA_USER_ID, -1);
+        if (language == null) language = "en";
+        if (level == null) level = "Débutant";
 
-        TextView tvInfo = findViewById(R.id.tvInfo);
-        tvInfo.setText("Langue : " + langue + " | Niveau : " + niveau);
+        TextView info = findViewById(R.id.tvInfo);
+        info.setText(getString(R.string.screen_language_level,
+                LeconRepository.languageName(language), level));
 
-        // 2. Leçons (en dur pour l'instant, SQLite plus tard)
-        chargerLecons();
-        ListView lvLecons = findViewById(R.id.lvLecons);
-        lvLecons.setAdapter(new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_single_choice, lecons));
-        lvLecons.setOnItemClickListener((parent, view, position, id) ->
-                leconSelectionnee = lecons.get(position));
+        lessons = LeconRepository.getLessons(language, level);
+        ListView lessonList = findViewById(R.id.lvLecons);
+        lessonList.setAdapter(new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_single_choice, lessons));
+        lessonList.setOnItemClickListener((parent, view, position, id) ->
+                selectedLesson = lessons.get(position));
 
-        // 3. Boutons
-        Button btnConsulter = findViewById(R.id.btnConsulter);
-        btnConsulter.setOnClickListener(v -> {
-            if (!leconChoisie()) return;
-            Intent i = new Intent(this, LeconActivity.class);
-            i.putExtra(LeconActivity.EXTRA_LECON_ID, leconSelectionnee.id);
-            i.putExtra(LeconActivity.EXTRA_LECON_TITRE, leconSelectionnee.titre);
-            i.putExtra(LeconActivity.EXTRA_LECON_CONTENU, leconSelectionnee.contenu);
-            i.putExtra("EXTRA_LANGUE", langue);
-            i.putExtra("EXTRA_NIVEAU", niveau);
-            startActivity(i);
+        findViewById(R.id.btnConsulter).setOnClickListener(view -> {
+            if (!requireSelectedLesson()) return;
+            Intent intent = lessonIntent(LeconActivity.class);
+            startActivity(intent);
         });
 
-        findViewById(R.id.btnExercices).setOnClickListener(v -> {
-            if (!leconChoisie()) return;
-            Intent i = new Intent(this, ExercicesActivity.class);
-            i.putExtra("EXTRA_LANGUE", langue);
-            i.putExtra("EXTRA_NIVEAU", niveau);
-            i.putExtra("EXTRA_LECON_ID", leconSelectionnee.id);
-            startActivity(i);
+        findViewById(R.id.btnExercices).setOnClickListener(view -> {
+            if (!requireSelectedLesson()) return;
+            startActivity(lessonIntent(ExercicesActivity.class));
         });
 
-        findViewById(R.id.btnQuiz).setOnClickListener(v -> {
-            Intent i = new Intent(this, QuizActivity.class);
-            i.putExtra("EXTRA_LANGUE", langue);
-            i.putExtra("EXTRA_NIVEAU", niveau);
-            // thème = titre de la leçon choisie, sinon "Général"
-            i.putExtra("EXTRA_THEME",
-                    leconSelectionnee != null ? leconSelectionnee.titre : "Général");
-            startActivity(i);
+        findViewById(R.id.btnQuiz).setOnClickListener(view -> {
+            Intent intent = new Intent(this, QuizActivity.class);
+            intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
+            intent.putExtra(EasyLingoContract.EXTRA_LEVEL, level);
+            intent.putExtra(EasyLingoContract.EXTRA_THEME,
+                    selectedLesson == null ? "Général" : selectedLesson.getTitre());
+            intent.putExtra(EasyLingoContract.EXTRA_LESSON_ID,
+                    selectedLesson == null ? 0 : selectedLesson.getId());
+            startActivity(intent);
         });
 
-        findViewById(R.id.btnDictionnaire).setOnClickListener(v -> {
-            Intent i = new Intent(this, DictionnaireActivity.class);
-            i.putExtra("EXTRA_LANGUE", langue);
-            startActivity(i);
+        findViewById(R.id.btnDictionnaire).setOnClickListener(view -> {
+            Intent intent = new Intent();
+            intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
+            openFriendActivity("DictionnaireActivity", intent);
         });
 
-        findViewById(R.id.btnProgression).setOnClickListener(v -> {
-            Intent i = new Intent(this, ProgressionActivity.class);
-            i.putExtra("EXTRA_USER_ID", userId);
-            startActivity(i);
+        findViewById(R.id.btnProgression).setOnClickListener(view -> {
+            Intent intent = new Intent();
+            intent.putExtra(EasyLingoContract.EXTRA_USER_ID, userId);
+            openFriendActivity("ProgressionActivity", intent);
         });
 
-        findViewById(R.id.btnChangerNiveau).setOnClickListener(v -> {
-            Intent i = new Intent(this, ChoixNiveauActivity.class);
-            i.putExtra("EXTRA_LANGUE", langue);
-            i.putExtra("EXTRA_NIVEAU", niveau);
-            startActivity(i);
+        findViewById(R.id.btnChangerNiveau).setOnClickListener(view -> {
+            Intent intent = new Intent(this, ChoixNiveauActivity.class);
+            intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
+            intent.putExtra(EasyLingoContract.EXTRA_LEVEL, level);
+            intent.putExtra(EasyLingoContract.EXTRA_USER_ID, userId);
+            startActivity(intent);
         });
 
-        findViewById(R.id.btnChangerLangue).setOnClickListener(v -> {
-            Intent i = new Intent(this, ChoixLangueActivity.class);
-            i.putExtra("EXTRA_LANGUE", langue);
-            startActivity(i);
+        findViewById(R.id.btnChangerLangue).setOnClickListener(view -> {
+            Intent intent = new Intent(this, ChoixLangueActivity.class);
+            intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
+            intent.putExtra(EasyLingoContract.EXTRA_LEVEL, level);
+            intent.putExtra(EasyLingoContract.EXTRA_USER_ID, userId);
+            startActivity(intent);
         });
 
-        findViewById(R.id.btnDeconnexion).setOnClickListener(v -> {
-            Intent i = new Intent(this, AuthentificationActivity.class);
-            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(i);
+        findViewById(R.id.btnDeconnexion).setOnClickListener(view -> {
+            Intent intent = new Intent(this, AuthentificationActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
             finish();
         });
     }
 
-    private boolean leconChoisie() {
-        if (leconSelectionnee == null) {
-            Toast.makeText(this, "Choisis d'abord une leçon", Toast.LENGTH_SHORT).show();
-            return false;
-        }
-        return true;
+    private Intent lessonIntent(Class<?> activityClass) {
+        Intent intent = new Intent(this, activityClass);
+        intent.putExtra(EasyLingoContract.EXTRA_LESSON_ID, selectedLesson.getId());
+        intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
+        intent.putExtra(EasyLingoContract.EXTRA_LEVEL, level);
+        return intent;
     }
 
-    private void chargerLecons() {
-        lecons.add(new Lecon(1, "Salutations", "Hello = Bonjour\nGood morning = Bonjour (matin)"));
-        lecons.add(new Lecon(2, "Les nombres", "One = Un\nTwo = Deux\nThree = Trois"));
-        lecons.add(new Lecon(3, "La famille", "Mother = Mère\nFather = Père"));
-        lecons.add(new Lecon(4, "Les couleurs", "Red = Rouge\nBlue = Bleu"));
+    private boolean requireSelectedLesson() {
+        if (selectedLesson != null) return true;
+        Toast.makeText(this, R.string.choose_lesson_first, Toast.LENGTH_SHORT).show();
+        return false;
     }
 
-    private static class Lecon {
-        final int id;
-        final String titre;
-        final String contenu;
-
-        Lecon(int id, String titre, String contenu) {
-            this.id = id;
-            this.titre = titre;
-            this.contenu = contenu;
-        }
-
-        @Override
-        public String toString() {
-            return titre;
+    private void openFriendActivity(String activityName, Intent intent) {
+        intent.setClassName(this, getPackageName() + "." + activityName);
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException exception) {
+            Toast.makeText(this, R.string.feature_not_available, Toast.LENGTH_LONG).show();
         }
     }
 }

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/EasyLingo.Screen">
+
+    <LinearLayout style="@style/EasyLingo.ScreenContent">
+
+        <TextView
+            style="@style/EasyLingo.Brand"
+            android:text="@string/app_name" />
+
+        <TextView
+            android:id="@+id/exercise_title"
+            style="@style/EasyLingo.Title"
+            android:text="@string/exercise_title" />
+
+        <TextView
+            android:id="@+id/exercise_context"
+            style="@style/EasyLingo.Subtitle" />
+
+        <TextView
+            android:id="@+id/exercise_counter"
+            style="@style/EasyLingo.Label"
+            android:layout_marginTop="@dimen/easylingo_padding" />
+
+        <TextView
+            android:id="@+id/exercise_prompt"
+            style="@style/EasyLingo.Selection"
+            android:layout_marginTop="@dimen/easylingo_space" />
+
+        <RadioGroup
+            android:id="@+id/exercise_choices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/exercise_answer_layout"
+            style="@style/EasyLingo.Input"
+            android:layout_marginTop="@dimen/easylingo_space"
+            android:hint="@string/exercise_answer_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/exercise_answer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/exercise_feedback"
+            style="@style/EasyLingo.Selection"
+            android:accessibilityLiveRegion="polite" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/exercise_submit"
+            style="@style/EasyLingo.Action"
+            android:text="@string/exercise_submit" />
+    </LinearLayout>
+</ScrollView>

@@ -3,19 +3,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/el_background"
+    android:background="@color/easylingo_background"
     android:orientation="vertical"
     android:padding="16dp">
 
     <TextView
-        style="@style/EL.Title"
+        style="@style/EasyLingo.Title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="EasyLingo" />
 
     <TextView
         android:id="@+id/tvInfo"
-        style="@style/EL.Subtitle"
+        style="@style/EasyLingo.Subtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
@@ -27,13 +27,13 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="8dp"
         android:text="Choisis une leçon"
-        android:textColor="@color/el_text"
+        android:textColor="@color/easylingo_secondary"
         android:textSize="16sp"
         android:textStyle="bold" />
 
     <!-- Liste des leçons : prend tout l'espace libre -->
     <com.google.android.material.card.MaterialCardView
-        style="@style/EL.Card"
+        style="@style/EasyLingo.Card"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
@@ -43,13 +43,13 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:choiceMode="singleChoice"
-            android:divider="@color/el_border"
+            android:divider="@color/easylingo_outline"
             android:dividerHeight="1dp" />
     </com.google.android.material.card.MaterialCardView>
 
     <Button
         android:id="@+id/btnConsulter"
-        style="@style/EL.Button"
+        style="@style/EasyLingo.Action"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Consulter la leçon" />
@@ -61,7 +61,7 @@
 
         <Button
             android:id="@+id/btnExercices"
-            style="@style/EL.Button"
+            style="@style/EasyLingo.Action"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_columnWeight="1"
@@ -70,7 +70,7 @@
 
         <Button
             android:id="@+id/btnQuiz"
-            style="@style/EL.Button"
+            style="@style/EasyLingo.Action"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_columnWeight="1"
@@ -79,7 +79,7 @@
 
         <Button
             android:id="@+id/btnDictionnaire"
-            style="@style/EL.Button"
+            style="@style/EasyLingo.Action"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_columnWeight="1"
@@ -88,7 +88,7 @@
 
         <Button
             android:id="@+id/btnProgression"
-            style="@style/EL.Button"
+            style="@style/EasyLingo.Action"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_columnWeight="1"
@@ -97,7 +97,7 @@
 
         <Button
             android:id="@+id/btnChangerNiveau"
-            style="@style/EL.Button.Outline"
+            style="@style/EasyLingo.Action.Outline"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_columnWeight="1"
@@ -107,7 +107,7 @@
 
         <Button
             android:id="@+id/btnChangerLangue"
-            style="@style/EL.Button.Outline"
+            style="@style/EasyLingo.Action.Outline"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_columnWeight="1"
@@ -118,7 +118,7 @@
 
     <Button
         android:id="@+id/btnDeconnexion"
-        style="@style/EL.Button.Outline"
+        style="@style/EasyLingo.Action.Outline"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Se déconnecter" />

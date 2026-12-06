@@ -20,13 +20,13 @@ public class ChoixNiveauActivity extends AppCompatActivity {
         setContentView(R.layout.activity_choix_niveau);
 
         // 1. Extras reçus (valeurs par défaut pour tester seul)
-        langue = getIntent().getStringExtra("EXTRA_LANGUE");
-        String niveauActuel = getIntent().getStringExtra("EXTRA_NIVEAU");
-        userId = getIntent().getIntExtra("EXTRA_USER_ID", -1);
-        if (langue == null) langue = "Anglais";
+        langue = getIntent().getStringExtra(EasyLingoContract.EXTRA_LANGUAGE);
+        String niveauActuel = getIntent().getStringExtra(EasyLingoContract.EXTRA_LEVEL);
+        userId = getIntent().getIntExtra(EasyLingoContract.EXTRA_USER_ID, -1);
+        if (langue == null) langue = "en";
 
         TextView tvLangue = findViewById(R.id.tvLangue);
-        tvLangue.setText("Langue : " + langue);
+        tvLangue.setText("Langue : " + LeconRepository.languageName(langue));
 
         RadioGroup rgNiveau = findViewById(R.id.rgNiveau);
         TextView tvDescription = findViewById(R.id.tvDescription);
@@ -61,9 +61,9 @@ public class ChoixNiveauActivity extends AppCompatActivity {
             else niveau = "Avancé";
 
             Intent i = new Intent(this, ApprentissageActivity.class);
-            i.putExtra("EXTRA_LANGUE", langue);
-            i.putExtra("EXTRA_NIVEAU", niveau);
-            i.putExtra("EXTRA_USER_ID", userId);
+            i.putExtra(EasyLingoContract.EXTRA_LANGUAGE, langue);
+            i.putExtra(EasyLingoContract.EXTRA_LEVEL, niveau);
+            i.putExtra(EasyLingoContract.EXTRA_USER_ID, userId);
             // Évite d'empiler plusieurs hubs quand on vient de « Changer de niveau »
             i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(i);

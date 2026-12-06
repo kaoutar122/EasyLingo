@@ -1,0 +1,2 @@
+contracts: []
+notes: "No outward HTTP, RPC, messaging, file, or SDK contracts were found. Android Intent extras are internal navigation state and are recorded in cross_unit_state.yaml."

@@ -63,6 +63,13 @@
         <item name="android:minHeight">@dimen/easylingo_touch</item>
         <item name="cornerRadius">@dimen/easylingo_radius</item>
     </style>
+    <style name="EasyLingo.Action.Outline" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/easylingo_space</item>
+        <item name="android:minHeight">@dimen/easylingo_touch</item>
+        <item name="cornerRadius">@dimen/easylingo_radius</item>
+    </style>
     <style name="EasyLingo.Label" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
