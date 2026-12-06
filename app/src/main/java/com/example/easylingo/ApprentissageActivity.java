@@ -17,8 +17,8 @@ public class ApprentissageActivity extends AppCompatActivity {
 
     private String langue, niveau;
     private int userId;
-    private LeconActivity leconActivitySelectionnee = null;
-    private final List<LeconActivity> leconActivities = new ArrayList<>();
+    private Lecon leconSelectionnee;
+    private final List<Lecon> lecons = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,16 +39,18 @@ public class ApprentissageActivity extends AppCompatActivity {
         chargerLecons();
         ListView lvLecons = findViewById(R.id.lvLecons);
         lvLecons.setAdapter(new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_single_choice, leconActivities));
+                android.R.layout.simple_list_item_single_choice, lecons));
         lvLecons.setOnItemClickListener((parent, view, position, id) ->
-                leconActivitySelectionnee = leconActivities.get(position));
+                leconSelectionnee = lecons.get(position));
 
         // 3. Boutons
         Button btnConsulter = findViewById(R.id.btnConsulter);
         btnConsulter.setOnClickListener(v -> {
             if (!leconChoisie()) return;
             Intent i = new Intent(this, LeconActivity.class);
-            i.putExtra("EXTRA_LECON_ID", leconActivitySelectionnee.getId());
+            i.putExtra(LeconActivity.EXTRA_LECON_ID, leconSelectionnee.id);
+            i.putExtra(LeconActivity.EXTRA_LECON_TITRE, leconSelectionnee.titre);
+            i.putExtra(LeconActivity.EXTRA_LECON_CONTENU, leconSelectionnee.contenu);
             i.putExtra("EXTRA_LANGUE", langue);
             i.putExtra("EXTRA_NIVEAU", niveau);
             startActivity(i);
@@ -59,7 +61,7 @@ public class ApprentissageActivity extends AppCompatActivity {
             Intent i = new Intent(this, ExercicesActivity.class);
             i.putExtra("EXTRA_LANGUE", langue);
             i.putExtra("EXTRA_NIVEAU", niveau);
-            i.putExtra("EXTRA_LECON_ID", leconActivitySelectionnee.getId());
+            i.putExtra("EXTRA_LECON_ID", leconSelectionnee.id);
             startActivity(i);
         });
 
@@ -69,7 +71,7 @@ public class ApprentissageActivity extends AppCompatActivity {
             i.putExtra("EXTRA_NIVEAU", niveau);
             // thème = titre de la leçon choisie, sinon "Général"
             i.putExtra("EXTRA_THEME",
-                    leconActivitySelectionnee != null ? leconActivitySelectionnee.getTitre() : "Général");
+                    leconSelectionnee != null ? leconSelectionnee.titre : "Général");
             startActivity(i);
         });
 
@@ -107,7 +109,7 @@ public class ApprentissageActivity extends AppCompatActivity {
     }
 
     private boolean leconChoisie() {
-        if (leconActivitySelectionnee == null) {
+        if (leconSelectionnee == null) {
             Toast.makeText(this, "Choisis d'abord une leçon", Toast.LENGTH_SHORT).show();
             return false;
         }
@@ -115,9 +117,26 @@ public class ApprentissageActivity extends AppCompatActivity {
     }
 
     private void chargerLecons() {
-        leconActivities.add(new LeconActivity(1, "Salutations", "Hello = Bonjour\nGood morning = Bonjour (matin)"));
-        leconActivities.add(new LeconActivity(2, "Les nombres", "One = Un\nTwo = Deux\nThree = Trois"));
-        leconActivities.add(new LeconActivity(3, "La famille", "Mother = Mère\nFather = Père"));
-        leconActivities.add(new LeconActivity(4, "Les couleurs", "Red = Rouge\nBlue = Bleu"));
+        lecons.add(new Lecon(1, "Salutations", "Hello = Bonjour\nGood morning = Bonjour (matin)"));
+        lecons.add(new Lecon(2, "Les nombres", "One = Un\nTwo = Deux\nThree = Trois"));
+        lecons.add(new Lecon(3, "La famille", "Mother = Mère\nFather = Père"));
+        lecons.add(new Lecon(4, "Les couleurs", "Red = Rouge\nBlue = Bleu"));
+    }
+
+    private static class Lecon {
+        final int id;
+        final String titre;
+        final String contenu;
+
+        Lecon(int id, String titre, String contenu) {
+            this.id = id;
+            this.titre = titre;
+            this.contenu = contenu;
+        }
+
+        @Override
+        public String toString() {
+            return titre;
+        }
     }
 }

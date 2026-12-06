@@ -54,6 +54,8 @@
                     android:id="@+id/word_list"
                     android:layout_width="match_parent"
                     android:layout_height="180dp"
+                    android:divider="@color/easylingo_outline"
+                    android:dividerHeight="1dp"
                     android:nestedScrollingEnabled="true" />
 
                 <TextView
@@ -76,6 +78,8 @@
                     android:id="@+id/favorites_list"
                     android:layout_width="match_parent"
                     android:layout_height="140dp"
+                    android:divider="@color/easylingo_outline"
+                    android:dividerHeight="1dp"
                     android:nestedScrollingEnabled="true" />
             </LinearLayout>
         </LinearLayout>
