@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/el_background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        style="@style/EL.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choisis ton niveau" />
+
+    <TextView
+        android:id="@+id/tvLangue"
+        style="@style/EL.Subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"
+        android:text="Langue : -" />
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/EL.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioGroup
+            android:id="@+id/rgNiveau"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <RadioButton
+                android:id="@+id/rbDebutant"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:buttonTint="@color/el_primary"
+                android:text="Débutant"
+                android:textColor="@color/el_text"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rbIntermediaire"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:buttonTint="@color/el_primary"
+                android:text="Intermédiaire"
+                android:textColor="@color/el_text"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rbAvance"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:buttonTint="@color/el_primary"
+                android:text="Avancé"
+                android:textColor="@color/el_text"
+                android:textSize="16sp" />
+        </RadioGroup>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/tvDescription"
+        style="@style/EL.Subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Sélectionne le niveau qui te correspond." />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnCommencer"
+        style="@style/EL.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Commencer" />
+</LinearLayout>
