@@ -51,6 +51,14 @@
     <string name="quiz_context_text">%1$s — %2$s — %3$s</string>
     <string name="choose_lesson_first">Choisis d’abord une leçon.</string>
     <string name="feature_not_available">Cet écran n’est pas encore disponible.</string>
+    <string name="menu_options">Options</string>
+    <string name="menu_exercices">Faire les exercices</string>
+    <string name="menu_quiz">Commencer un quiz</string>
+    <string name="menu_dictionnaire">Dictionnaire</string>
+    <string name="menu_progression">Ma progression</string>
+    <string name="menu_niveau">Changer de niveau</string>
+    <string name="menu_langue">Changer de langue</string>
+    <string name="menu_deconnexion">Se déconnecter</string>
 
     <string name="progression_titre">Ma progression</string>
     <string name="lecon_titre_defaut">Leçon</string>
