@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_exercices"
+        android:title="@string/menu_exercices" />
+    <item
+        android:id="@+id/menu_quiz"
+        android:title="@string/menu_quiz" />
+    <item
+        android:id="@+id/menu_dictionnaire"
+        android:title="@string/menu_dictionnaire" />
+    <item
+        android:id="@+id/menu_progression"
+        android:title="@string/menu_progression" />
+    <item
+        android:id="@+id/menu_niveau"
+        android:title="@string/menu_niveau" />
+    <item
+        android:id="@+id/menu_langue"
+        android:title="@string/menu_langue" />
+    <item
+        android:id="@+id/menu_deconnexion"
+        android:title="@string/menu_deconnexion" />
+</menu>

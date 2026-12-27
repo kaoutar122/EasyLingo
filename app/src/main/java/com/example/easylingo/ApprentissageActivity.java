@@ -3,8 +3,10 @@ package com.example.easylingo;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -43,16 +45,26 @@ public class ApprentissageActivity extends AppCompatActivity {
 
         findViewById(R.id.btnConsulter).setOnClickListener(view -> {
             if (!requireSelectedLesson()) return;
-            Intent intent = lessonIntent(LeconActivity.class);
-            startActivity(intent);
+            startActivity(lessonIntent(LeconActivity.class));
         });
 
-        findViewById(R.id.btnExercices).setOnClickListener(view -> {
+        View menuButton = findViewById(R.id.btnMenu);
+        menuButton.setOnClickListener(view -> {
+            PopupMenu popup = new PopupMenu(this, view);
+            popup.getMenuInflater().inflate(R.menu.menu_apprentissage, popup.getMenu());
+            popup.setOnMenuItemClickListener(item -> {
+                onMenuAction(item.getItemId());
+                return true;
+            });
+            popup.show();
+        });
+    }
+
+    private void onMenuAction(int itemId) {
+        if (itemId == R.id.menu_exercices) {
             if (!requireSelectedLesson()) return;
             startActivity(lessonIntent(ExercicesActivity.class));
-        });
-
-        findViewById(R.id.btnQuiz).setOnClickListener(view -> {
+        } else if (itemId == R.id.menu_quiz) {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
             intent.putExtra(EasyLingoContract.EXTRA_LEVEL, level);
@@ -61,42 +73,32 @@ public class ApprentissageActivity extends AppCompatActivity {
             intent.putExtra(EasyLingoContract.EXTRA_LESSON_ID,
                     selectedLesson == null ? 0 : selectedLesson.getId());
             startActivity(intent);
-        });
-
-        findViewById(R.id.btnDictionnaire).setOnClickListener(view -> {
+        } else if (itemId == R.id.menu_dictionnaire) {
             Intent intent = new Intent();
             intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
             openFriendActivity("DictionnaireActivity", intent);
-        });
-
-        findViewById(R.id.btnProgression).setOnClickListener(view -> {
+        } else if (itemId == R.id.menu_progression) {
             Intent intent = new Intent();
             intent.putExtra(EasyLingoContract.EXTRA_USER_ID, userId);
             openFriendActivity("ProgressionActivity", intent);
-        });
-
-        findViewById(R.id.btnChangerNiveau).setOnClickListener(view -> {
+        } else if (itemId == R.id.menu_niveau) {
             Intent intent = new Intent(this, ChoixNiveauActivity.class);
             intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
             intent.putExtra(EasyLingoContract.EXTRA_LEVEL, level);
             intent.putExtra(EasyLingoContract.EXTRA_USER_ID, userId);
             startActivity(intent);
-        });
-
-        findViewById(R.id.btnChangerLangue).setOnClickListener(view -> {
+        } else if (itemId == R.id.menu_langue) {
             Intent intent = new Intent(this, ChoixLangueActivity.class);
             intent.putExtra(EasyLingoContract.EXTRA_LANGUAGE, language);
             intent.putExtra(EasyLingoContract.EXTRA_LEVEL, level);
             intent.putExtra(EasyLingoContract.EXTRA_USER_ID, userId);
             startActivity(intent);
-        });
-
-        findViewById(R.id.btnDeconnexion).setOnClickListener(view -> {
+        } else if (itemId == R.id.menu_deconnexion) {
             Intent intent = new Intent(this, AuthentificationActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
-        });
+        }
     }
 
     private Intent lessonIntent(Class<?> activityClass) {
